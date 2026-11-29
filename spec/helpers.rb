@@ -138,4 +138,6 @@ module PlatformHelpers
   ]
 
   SOLARISPLATFORMS = %w[solaris10-SPARC solaris11-SPARC]
+
+  SUSEPLATFORMS = %w[sles-15 sles-16]
 end
