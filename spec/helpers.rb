@@ -139,5 +139,7 @@ module PlatformHelpers
 
   SOLARISPLATFORMS = %w[solaris10-SPARC solaris11-SPARC]
 
-  SUSEPLATFORMS = %w[sles-15 sles-16]
+  SUSEPLATFORMS = %w[sles-15 sles-16 opensuse-16]
+
+  LEGACYSUSEPLATFORMS = %w[sles-10 sles-11sp4 opensuse-15]
 end

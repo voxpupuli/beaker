@@ -127,6 +127,15 @@ module Beaker
         end
       end
 
+      PlatformHelpers::LEGACYSUSEPLATFORMS.each do |platform|
+        it "calls the rc command for #{platform}" do
+          opts['platform'] = platform
+          expect(instance).to receive(:exec)
+          expect(Beaker::Command).to receive(:new).with("/usr/sbin/rcsshd restart")
+          expect { instance.ssh_service_restart }.not_to raise_error
+        end
+      end
+
       PlatformHelpers::DEBIANPLATFORMS.each do |platform|
         it "calls the ssh service restart command for #{platform}" do
           opts['platform'] = platform
