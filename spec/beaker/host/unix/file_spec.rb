@@ -76,7 +76,7 @@ module Beaker
           @platform = "#{platform}-5-x86_64"
           allow(instance).to receive(:is_pe?).and_return(false)
           filename = instance.repo_filename('pkg_name', 'pkg_version7')
-          expect(filename).to match(/sion7\-el\-/)
+          expect(filename).to include('sion7-el-')
         end
       end
 
@@ -84,14 +84,14 @@ module Beaker
         @platform = 'sles-11-x86_64'
         allow(instance).to receive(:is_pe?).and_return(false)
         filename = instance.repo_filename('pkg_name', 'pkg_version7')
-        expect(filename).to match(/sion7\-sles\-/)
+        expect(filename).to include('sion7-sles-')
       end
 
       it 'sets the opensuse portion correctly for opensuse platforms' do
         @platform = 'opensuse-15-x86_64'
         allow(instance).to receive(:is_pe?).and_return(false)
         filename = instance.repo_filename('pkg_name', 'pkg_version7')
-        expect(filename).to match(/sion7\-opensuse\-/)
+        expect(filename).to include('sion7-opensuse-')
       end
 
       it 'builds the filename correctly for el-based platforms' do
@@ -160,9 +160,9 @@ module Beaker
       it 'returns the noask file correctly for solaris 10' do
         @platform = 'solaris-10-x86_64'
         text = instance.noask_file_text
-        expect(text).to match(/instance\=overwrite/)
-        expect(text).to match(/space\=quit/)
-        expect(text).to match(/basedir\=default/)
+        expect(text).to include('instance=overwrite')
+        expect(text).to include('space=quit')
+        expect(text).to include('basedir=default')
       end
     end
 

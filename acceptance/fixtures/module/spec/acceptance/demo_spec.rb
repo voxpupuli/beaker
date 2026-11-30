@@ -5,7 +5,7 @@ describe "my tests" do
   # use http://www.rubydoc.info/github/puppetlabs/beaker/Beaker/DSL
   it "says hello!" do
     result = shell('echo hello')
-    expect(result.stdout).to match(/hello/)
+    expect(result.stdout).to include('hello')
   end
 
   # an example using Serverspec

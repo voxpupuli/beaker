@@ -25,11 +25,11 @@ module Beaker
       class SkipTest    < RuntimeError; end
 
       # Raise this class if some criteria has been met that proves a failure.
-      class FailTest    < RuntimeError; end
+      class FailTest < RuntimeError; end
 
       # Raise this class if execution should stop because enough criteria has
       # shown itself to pass the test.
-      class PassTest    < RuntimeError; end
+      class PassTest < RuntimeError; end
 
       # Raises FailTest Exception and logs an error message
       #
