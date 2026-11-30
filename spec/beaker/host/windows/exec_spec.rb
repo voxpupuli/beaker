@@ -39,7 +39,7 @@ module Beaker
       it 'does not use cmd.exe by default' do
         allow(instance).to receive(:is_cygwin?).and_return(true)
         command_str = instance.prepend_commands('pants')
-        expect(command_str).not_to match(/cmd\.exe/)
+        expect(command_str).not_to include('cmd.exe')
       end
     end
 

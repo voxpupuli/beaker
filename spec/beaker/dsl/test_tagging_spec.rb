@@ -264,7 +264,7 @@ describe Beaker::DSL::TestTagging::PlatformTagConfiner do
             expect(details).not_to include(confine_details)
           end
           haves.each do |confine_details|
-            expect(details).to     include(confine_details)
+            expect(details).to include(confine_details)
           end
         end
       end

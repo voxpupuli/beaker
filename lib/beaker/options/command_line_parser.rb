@@ -35,8 +35,8 @@ module Beaker
             @cmd_options[:helper] = script
           end
 
-          opts.on  '--load-path /PATH/TO/DIR,/ADDITIONAL/DIR/PATHS',
-                   'Add paths to LOAD_PATH'  do |value|
+          opts.on '--load-path /PATH/TO/DIR,/ADDITIONAL/DIR/PATHS',
+                  'Add paths to LOAD_PATH' do |value|
             @cmd_options[:load_path] = value
           end
 

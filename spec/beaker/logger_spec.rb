@@ -277,7 +277,7 @@ module Beaker
         expect(File).to exist('my_tmp_file')
 
         io = logger.destinations.find { |d| d.respond_to? :path }
-        expect(io.path).to match(/my_tmp_file/)
+        expect(io.path).to include('my_tmp_file')
       end
 
       it 'remove destinations with the remove_destinations method' do
