@@ -2,9 +2,18 @@
 
 All notable changes to this project will be documented in this file.
 
-## [7.9.0](https://github.com/voxpupuli/beaker/tree/7.9.0) (2026-11-16)
+## [7.10.0](https://github.com/voxpupuli/beaker/tree/7.10.0) (2026-12-15)
 
-[Full Changelog](https://github.com/voxpupuli/beaker/compare/v7.8.4...7.9.0)
+[Full Changelog](https://github.com/voxpupuli/beaker/compare/v7.9.0...7.10.0)
+
+**Implemented enhancements:**
+
+- Use systemctl to restart sshd on SUSE 12+ and opensuse 16 [\#2067](https://github.com/voxpupuli/beaker/pull/2067) ([bwitt](https://github.com/bwitt))
+- net-ssh: Allow  8.x [\#2053](https://github.com/voxpupuli/beaker/pull/2053) ([dependabot[bot]](https://github.com/apps/dependabot))
+
+## [v7.9.0](https://github.com/voxpupuli/beaker/tree/v7.9.0) (2026-11-16)
+
+[Full Changelog](https://github.com/voxpupuli/beaker/compare/v7.8.4...v7.9.0)
 
 **Implemented enhancements:**
 
