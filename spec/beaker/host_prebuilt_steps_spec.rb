@@ -559,4 +559,46 @@ describe Beaker do
       subject.set_env(host, options.merge(opts))
     end
   end
+
+  context 'hack_etc_hosts' do
+    subject { dummy_class.new }
+
+    let(:host) { make_host(name, { :ip => '192.14.2.25', :platform => 'ubuntu-2404-64-amd64' }) }
+
+    before do
+      allow(subject).to receive(:get_domain_name).with(host).and_return(domain)
+    end
+
+    shared_examples 'writes /etc/hosts' do
+      it 'writes the expected entry' do
+        expected = "127.0.0.1\tlocalhost localhost.localdomain\n#{entry}\n"
+        expect(subject).to receive(:set_etc_hosts).with(host, expected)
+        subject.hack_etc_hosts([host], options)
+      end
+    end
+
+    context 'with a domain' do
+      let(:name)   { 'myhost' }
+      let(:domain) { 'example.com' }
+      let(:entry)  { "192.14.2.25\tmyhost.example.com myhost" }
+
+      it_behaves_like 'writes /etc/hosts'
+    end
+
+    context 'with an empty domain ("search .")' do
+      let(:name)   { 'myhost.example.com' }
+      let(:domain) { '' }
+      let(:entry)  { "192.14.2.25\tmyhost.example.com" }
+
+      it_behaves_like 'writes /etc/hosts'
+    end
+
+    context 'without a domain (no search/domain line)' do
+      let(:name)   { 'myhost.example.com' }
+      let(:domain) { nil }
+      let(:entry)  { "192.14.2.25\tmyhost.example.com" }
+
+      it_behaves_like 'writes /etc/hosts'
+    end
+  end
 end

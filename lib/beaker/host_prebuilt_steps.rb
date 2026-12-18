@@ -310,7 +310,10 @@ module Beaker
         ip = host['vm_ip'] || host['ip'].to_s
         hostname = host[:vmhostname] || host.name
         domain = get_domain_name(host)
-        etc_hosts += "#{ip}\t#{hostname}.#{domain} #{hostname}\n"
+        # get_domain_name returns nil (no domain/ search line) or "" (search .)
+        # in that case dont append a dot, which would produce an invalid name.
+        fqdn = domain.to_s.empty? ? hostname : "#{hostname}.#{domain}"
+        etc_hosts += "#{ip}\t#{[fqdn, hostname].uniq.join(' ')}\n"
       end
       hosts.each do |host|
         set_etc_hosts(host, etc_hosts)
