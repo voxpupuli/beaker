@@ -643,6 +643,8 @@ module Beaker
       end
 
       describe '#resolve_symlinks' do
+        before { FakeFS.deactivate! }
+
         let(:options) { Beaker::Options::OptionsHash.new }
 
         it 'calls File.realpath if hosts_file is set' do
